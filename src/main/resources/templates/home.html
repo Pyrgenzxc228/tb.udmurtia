@@ -3,13 +3,17 @@
 <head>
     <meta charset="UTF-8">
     <title>Главная страница</title>
+    <style>
+        body { font-family: Arial, sans-serif; padding: 20px; }
+        .btn { padding: 10px 15px; background-color: #007bff; color: white; text-decoration: none; border-radius: 4px; }
+    </style>
 </head>
-<body style="font-family: Arial, sans-serif; padding: 20px;">
+<body>
 <h1>Добро пожаловать в систему TB Registry!</h1>
-<p>Вы успешно вошли в систему. Скоро здесь появится сводная таблица.</p>
 
-<!-- Кнопка выхода -->
-<form th:action="@{/logout}" method="post">
+<p><a href="/reports" class="btn">Перейти к отчетам</a></p>
+
+<form th:action="@{/logout}" method="post" style="margin-top: 20px;">
     <button type="submit">Выйти из системы</button>
 </form>
 </body>
