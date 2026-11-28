@@ -1,20 +1,50 @@
 <!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org" lang="ru">
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security"
+      lang="ru">
 <head>
     <meta charset="UTF-8">
     <title>Главная страница</title>
     <style>
-        body { font-family: Arial, sans-serif; padding: 20px; }
-        .btn { padding: 10px 15px; background-color: #007bff; color: white; text-decoration: none; border-radius: 4px; }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: #f0f2f5; margin: 0; padding: 0; display: flex; justify-content: center; align-items: center; min-height: 100vh; }
+        .dashboard { background: white; padding: 40px; border-radius: 12px; box-shadow: 0 4px 20px rgba(0,0,0,0.05); text-align: center; max-width: 600px; width: 100%; }
+        h1 { color: #1a73e8; margin-bottom: 10px; }
+        p { color: #5f6368; margin-bottom: 30px; font-size: 16px; }
+        .actions { display: flex; gap: 20px; justify-content: center; }
+        .card { flex: 1; padding: 30px 20px; border-radius: 8px; text-decoration: none; color: white; font-weight: bold; transition: transform 0.2s, box-shadow 0.2s; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+        .card:hover { transform: translateY(-5px); box-shadow: 0 6px 15px rgba(0,0,0,0.1); }
+        .card-main { background: linear-gradient(135deg, #1a73e8, #4285f4); }
+        .card-reports { background: linear-gradient(135deg, #34a853, #4caf50); }
+        .card-icon { font-size: 40px; margin-bottom: 10px; }
+        .logout-btn { background: none; border: none; color: #d93025; cursor: pointer; font-size: 14px; margin-top: 30px; text-decoration: underline; }
+        .user-info { background: #e8f0fe; color: #1a73e8; padding: 10px; border-radius: 20px; display: inline-block; margin-bottom: 20px; font-weight: 500; }
     </style>
 </head>
 <body>
-<h1>Добро пожаловать в систему TB Registry!</h1>
+<div class="dashboard">
+    <div class="user-info">
+        👤 Вы вошли как: <b sec:authentication="name">admin</b>
+    </div>
+    <h1>TB Registry</h1>
+    <p>Система мониторинга и учета диспансерных больных</p>
 
-<p><a href="/reports" class="btn">Перейти к отчетам</a></p>
+    <div class="actions">
+        <!-- Ссылка на создание отчета -->
+        <a href="/reports/new" class="card card-main">
+            <span class="card-icon">➕</span>
+            Заполнить<br>новый отчет
+        </a>
 
-<form th:action="@{/logout}" method="post" style="margin-top: 20px;">
-    <button type="submit">Выйти из системы</button>
-</form>
+        <!-- Ссылка на просмотр отчетов -->
+        <a href="/reports" class="card card-reports">
+            <span class="card-icon">📊</span>
+            Посмотреть<br>отчеты
+        </a>
+    </div>
+
+    <form th:action="@{/logout}" method="post">
+        <button type="submit" class="logout-btn">Выйти из системы</button>
+    </form>
+</div>
 </body>
 </html>
