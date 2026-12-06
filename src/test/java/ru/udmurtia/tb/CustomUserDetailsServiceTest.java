@@ -12,7 +12,7 @@ class CustomUserDetailsServiceTest {
         org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder encoder =
                 new org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder();
         System.out.println("=======================================");
-        System.out.println("ХЭШ ДЛЯ ПАРОЛЯ admin: " + encoder.encode("admin"));
+        System.out.println("ХЭШ ДЛЯ ПАРОЛЯ admin: " + encoder.encode("doctor"));
         System.out.println("=======================================");
     }
 }
