@@ -40,16 +40,12 @@ public class ReportController {
     @GetMapping
     public String listReports(@AuthenticationPrincipal UserDetails userDetails, Model model) {
         AppUser currentUser = appUserRepository.findByUsername(userDetails.getUsername());
-        List<CaseRecord> reports;
 
-        if (currentUser.getRole().equals("ADMIN")) {
-            reports = caseRecordRepository.findAll();
-        } else {
-            reports = caseRecordRepository.findByDoctor(currentUser);
-        }
+        // Теперь ВСЕ видят ВСЕ отчеты (как вы и просили)
+        List<CaseRecord> reports = caseRecordRepository.findAll();
 
         model.addAttribute("reports", reports);
-        model.addAttribute("districtName", currentUser.getDistrict() != null ? currentUser.getDistrict().getName() : "Все районы");
+        model.addAttribute("currentUser", currentUser); // Передаем текущего юзера для проверки в HTML
         return "reports/list";
     }
 
@@ -212,7 +208,20 @@ public class ReportController {
     }
 
     @PostMapping("/{id}/delete")
-    public String deleteReport(@PathVariable("id") Long id) {
+    public String deleteReport(@PathVariable("id") Long id,
+                               @AuthenticationPrincipal UserDetails userDetails) {
+
+        CaseRecord report = caseRecordRepository.findById(id)
+                .orElseThrow(() -> new IllegalArgumentException("Отчет не найден"));
+
+        AppUser currentUser = appUserRepository.findByUsername(userDetails.getUsername());
+
+        // Если это НЕ админ И отчет принадлежит НЕ этому врачу — запрещаем удаление
+        if (!currentUser.getRole().equals("ADMIN") &&
+                !report.getDoctor().getId().equals(currentUser.getId())) {
+            throw new org.springframework.security.access.AccessDeniedException("Вы можете удалять только свои отчеты!");
+        }
+
         caseRecordRepository.deleteById(id);
         return "redirect:/reports";
     }
