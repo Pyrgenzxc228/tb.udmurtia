@@ -49,15 +49,20 @@ public class ReportController {
         }
 
         model.addAttribute("reports", reports);
+        model.addAttribute("districtName", currentUser.getDistrict() != null ? currentUser.getDistrict().getName() : "Все районы");
         return "reports/list";
     }
 
     @GetMapping("/new")
-    public String showCreateForm(Model model) {
+    public String showCreateForm(@AuthenticationPrincipal UserDetails userDetails, Model model) {
+        AppUser currentUser = appUserRepository.findByUsername(userDetails.getUsername());
+
         CaseRecordFormDto form = new CaseRecordFormDto();
-        // Ставим сегодняшнюю дату по умолчанию. Врач сможет её изменить в календаре.
         form.setReportDate(java.time.LocalDate.now());
         model.addAttribute("form", form);
+
+        // ДОБАВЛЯЕМ РАЙОН:
+        model.addAttribute("districtName", currentUser.getDistrict() != null ? currentUser.getDistrict().getName() : "Район не назначен");
         return "reports/form";
     }
 
