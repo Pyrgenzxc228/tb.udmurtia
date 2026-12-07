@@ -8,7 +8,9 @@ import ru.udmurtia.tb.dto.UserFormDto;
 import ru.udmurtia.tb.model.AppUser;
 import ru.udmurtia.tb.model.District;
 import ru.udmurtia.tb.repository.AppUserRepository;
+import ru.udmurtia.tb.repository.AuditLogRepository;
 import ru.udmurtia.tb.repository.DistrictRepository;
+import ru.udmurtia.tb.service.AuditService;
 
 import java.util.List;
 
@@ -19,11 +21,15 @@ public class AdminController {
     private final AppUserRepository userRepository;
     private final DistrictRepository districtRepository;
     private final PasswordEncoder passwordEncoder;
+    private final AuditService auditService;
+    private final AuditLogRepository auditLogRepository;
 
-    public AdminController(AppUserRepository userRepository, DistrictRepository districtRepository, PasswordEncoder passwordEncoder) {
+    public AdminController(AppUserRepository userRepository, DistrictRepository districtRepository, PasswordEncoder passwordEncoder, AuditService auditService, AuditLogRepository auditLogRepository) {
         this.userRepository = userRepository;
         this.districtRepository = districtRepository;
         this.passwordEncoder = passwordEncoder;
+        this.auditService = auditService;
+        this.auditLogRepository = auditLogRepository;
     }
 
     @GetMapping
@@ -40,7 +46,8 @@ public class AdminController {
     }
 
     @PostMapping("/new")
-    public String createUser(@ModelAttribute("form") UserFormDto form) {
+    public String createUser(@ModelAttribute("form") UserFormDto form,
+                             org.springframework.security.core.Authentication auth) {
         AppUser user = new AppUser();
         user.setUsername(form.getUsername());
         user.setFullName(form.getFullName());
@@ -53,6 +60,9 @@ public class AdminController {
         }
 
         userRepository.save(user);
+
+        // ЛОГИРУЕМ СОЗДАНИЕ ПОЛЬЗОВАТЕЛЯ
+        auditService.log(auth.getName(), "CREATE", "Пользователь", user.getId(), "Создан пользователь: " + user.getUsername());
         return "redirect:/admin/users?success";
     }
 }

@@ -45,6 +45,11 @@
             Управление<br>пользователями
         </a>
 
+        <a sec:authorize="hasRole('ADMIN')" href="/admin/audit" class="card" style="background: linear-gradient(135deg, #8e44ad, #9b59b6);">
+            <span class="card-icon">📜</span>
+            Журнал<br>действий
+        </a>
+
         <!-- Кнопка заполнения отчета -->
         <a href="/reports/new" class="card card-main">
             <span class="card-icon">➕</span>

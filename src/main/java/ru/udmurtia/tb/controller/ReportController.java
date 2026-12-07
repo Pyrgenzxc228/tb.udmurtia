@@ -13,6 +13,7 @@ import ru.udmurtia.tb.model.AppUser;
 import ru.udmurtia.tb.model.CaseRecord;
 import ru.udmurtia.tb.repository.AppUserRepository;
 import ru.udmurtia.tb.repository.CaseRecordRepository;
+import ru.udmurtia.tb.service.AuditService;
 import ru.udmurtia.tb.service.CaseRecordService;
 import ru.udmurtia.tb.service.DocxService;
 import ru.udmurtia.tb.service.PdfService;
@@ -28,13 +29,15 @@ public class ReportController {
     private final AppUserRepository appUserRepository;
     private final PdfService pdfService;
     private final DocxService docxService;
+    private final AuditService auditService;
 
-    public ReportController(CaseRecordRepository caseRecordRepository, CaseRecordService caseRecordService, AppUserRepository appUserRepository, PdfService pdfService, DocxService docxService) {
+    public ReportController(CaseRecordRepository caseRecordRepository, CaseRecordService caseRecordService, AppUserRepository appUserRepository, PdfService pdfService, DocxService docxService, AuditService auditService) {
         this.caseRecordRepository = caseRecordRepository;
         this.caseRecordService = caseRecordService;
         this.appUserRepository = appUserRepository;
         this.pdfService = pdfService;
         this.docxService = docxService;
+        this.auditService = auditService;
     }
 
     @GetMapping
@@ -157,6 +160,8 @@ public class ReportController {
         }
 
         caseRecordService.save(record);
+        // ЛОГИРУЕМ СОЗДАНИЕ
+        auditService.log(userDetails.getUsername(), "CREATE", "Отчет", record.getId(), "Создан отчет за " + record.getReportDate());
         return "redirect:/reports?success";
     }
 
@@ -222,6 +227,8 @@ public class ReportController {
             throw new org.springframework.security.access.AccessDeniedException("Вы можете удалять только свои отчеты!");
         }
 
+        // ЛОГИРУЕМ УДАЛЕНИЕ (сначала получаем инфу, пока запись не удалена)
+        auditService.log(userDetails.getUsername(), "DELETE", "Отчет", id, "Удален отчет за " + report.getReportDate());
         caseRecordRepository.deleteById(id);
         return "redirect:/reports";
     }
