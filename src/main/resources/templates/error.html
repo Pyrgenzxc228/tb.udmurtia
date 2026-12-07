@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Ошибка</title>
+    <style>
+        body { font-family: Arial, sans-serif; text-align: center; padding-top: 50px; background-color: #f4f7f6; }
+        .container { background: white; max-width: 500px; margin: 0 auto; padding: 30px; border-radius: 8px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
+        h1 { color: #dc3545; }
+        a { display: inline-block; margin-top: 20px; color: #007bff; text-decoration: none; font-weight: bold; }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h1>Ой! Что-то пошло не так</h1>
+    <p th:text="${status} + ' - ' + ${error}">Статус ошибки</p>
+    <p>Пожалуйста, вернитесь назад и попробуйте еще раз.</p>
+    <a href="/">← Вернуться на главную</a>
+</div>
+</body>
+</html>

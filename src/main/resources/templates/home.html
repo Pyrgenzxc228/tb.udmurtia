@@ -23,7 +23,8 @@
 <body>
 <div class="dashboard">
     <div class="user-info">
-        👤 Вы вошли как: <b sec:authentication="name">admin</b>
+        👤 Вы вошли как: <b sec:authentication="name">admin</b> <br>
+        📍 Ваш район: <b th:text="${districtName}">Район</b>
     </div>
     <h1>TB Registry</h1>
     <p>Система мониторинга и учета диспансерных больных</p>
