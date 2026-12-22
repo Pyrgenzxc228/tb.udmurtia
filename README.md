@@ -87,7 +87,7 @@ mvn spring-boot:run
 
 Пароль: `admin` (пароль по умолчанию, можно изменить через тест FixPasswordTest или через админку)
 
-📂 Структура проекта
+## 📂 Структура проекта
 text
 ├── src/main/java/ru/udmurtia/tb/
 │   ├── controller/      # Обработка HTTP-запросов (Веб-контроллеры)
@@ -105,11 +105,3 @@ text
 ├── docker-compose.yml   # Описание инфраструктуры
 └── Dockerfile           # Инструкция сборки Docker-образа
 text
-
-
-
-```bash
-git add README.md
-git commit -m "docs: добавление подробной инструкции по развертыванию и запуску проекта"
-git push
-```
