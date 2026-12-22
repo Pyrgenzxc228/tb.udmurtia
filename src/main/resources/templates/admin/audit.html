@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Журнал аудита</title>
+    <style>
+        body { font-family: Arial, sans-serif; padding: 20px; background-color: #f4f7f6; }
+        .container { max-width: 1100px; margin: 0 auto; background: white; padding: 20px; border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+        h1 { color: #333; }
+        table { width: 100%; border-collapse: collapse; margin-top: 15px; font-size: 14px; }
+        th, td { padding: 10px; border-bottom: 1px solid #ddd; text-align: left; }
+        th { background-color: #f8f9fa; }
+        .action-DELETE { color: red; font-weight: bold; }
+        .action-CREATE { color: green; font-weight: bold; }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h1>📜 Журнал действий (Аудит)</h1>
+    <a href="/admin/users" style="color: #007bff; text-decoration: none;">← Назад к пользователям</a>
+
+    <table>
+        <thead>
+        <tr>
+            <th>Время</th>
+            <th>Пользователь</th>
+            <th>Действие</th>
+            <th>Объект</th>
+            <th>Подробности</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="log : ${logs}">
+            <td th:text="${#temporals.format(log.timestamp, 'dd.MM.yyyy HH:mm:ss')}"></td>
+            <td th:text="${log.username}"></td>
+            <td th:text="${log.action}" th:classappend="'action-' + ${log.action}"></td>
+            <td th:text="${log.entityType} + ' (ID: ' + ${log.entityId} + ')'"></td>
+            <td th:text="${log.details}"></td>
+        </tr>
+        </tbody>
+    </table>
+</div>
+</body>
+</html>

@@ -1,16 +1,71 @@
 <!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org" lang="ru">
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security"
+      lang="ru">
 <head>
     <meta charset="UTF-8">
     <title>Главная страница</title>
-</head>
-<body style="font-family: Arial, sans-serif; padding: 20px;">
-<h1>Добро пожаловать в систему TB Registry!</h1>
-<p>Вы успешно вошли в систему. Скоро здесь появится сводная таблица.</p>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: #f0f2f5; margin: 0; padding: 0; display: flex; justify-content: center; align-items: center; min-height: 100vh; }
+        .dashboard { background: white; padding: 40px; border-radius: 12px; box-shadow: 0 4px 20px rgba(0,0,0,0.05); text-align: center; max-width: 900px; width: 100%; box-sizing: border-box;}
+        h1 { color: #1a73e8; margin-bottom: 10px; }
+        p { color: #5f6368; margin-bottom: 30px; font-size: 16px; }
 
-<!-- Кнопка выхода -->
-<form th:action="@{/logout}" method="post">
-    <button type="submit">Выйти из системы</button>
-</form>
+        /* Контейнер для кнопок */
+        .actions { display: flex; gap: 20px; justify-content: center; flex-wrap: wrap; }
+
+        /* Стили карточек */
+        .card { flex: 1; min-width: 220px; max-width: 250px; padding: 30px 20px; border-radius: 8px; text-decoration: none; color: white; font-weight: bold; transition: transform 0.2s, box-shadow 0.2s; display: flex; flex-direction: column; align-items: center; justify-content: center; box-sizing: border-box; }
+        .card:hover { transform: translateY(-5px); box-shadow: 0 6px 15px rgba(0,0,0,0.1); }
+
+        /* Цвета карточек */
+        .card-main { background: linear-gradient(135deg, #1a73e8, #4285f4); }
+        .card-reports { background: linear-gradient(135deg, #34a853, #4caf50); }
+        .card-admin { background: linear-gradient(135deg, #6c757d, #495057); }
+
+        .card-icon { font-size: 40px; margin-bottom: 10px; }
+        .logout-btn { background: none; border: none; color: #d93025; cursor: pointer; font-size: 14px; margin-top: 30px; text-decoration: underline; }
+        .user-info { background: #e8f0fe; color: #1a73e8; padding: 10px 20px; border-radius: 20px; display: inline-block; margin-bottom: 20px; font-weight: 500; line-height: 1.5; }
+    </style>
+</head>
+<body>
+<div class="dashboard">
+    <div class="user-info">
+        👤 Вы вошли как: <b sec:authentication="name">admin</b> <br>
+        📍 Ваш район: <b th:text="${districtName}">Район</b>
+    </div>
+
+    <h1>TB Registry</h1>
+    <p>Система мониторинга и учета диспансерных больных</p>
+
+    <div class="actions">
+        <!-- Кнопка Админа (видна только роли ADMIN) -->
+        <a sec:authorize="hasRole('ADMIN')" href="/admin/users" class="card card-admin">
+            <span class="card-icon">⚙️</span>
+            Управление<br>пользователями
+        </a>
+
+        <a sec:authorize="hasRole('ADMIN')" href="/admin/audit" class="card" style="background: linear-gradient(135deg, #8e44ad, #9b59b6);">
+            <span class="card-icon">📜</span>
+            Журнал<br>действий
+        </a>
+
+        <!-- Кнопка заполнения отчета -->
+        <a href="/reports/new" class="card card-main">
+            <span class="card-icon">➕</span>
+            Заполнить<br>новый отчет
+        </a>
+
+        <!-- Кнопка просмотра отчетов -->
+        <a href="/reports" class="card card-reports">
+            <span class="card-icon">📊</span>
+            Посмотреть<br>отчеты
+        </a>
+    </div>
+
+    <form th:action="@{/logout}" method="post">
+        <button type="submit" class="logout-btn">Выйти из системы</button>
+    </form>
+</div>
 </body>
 </html>

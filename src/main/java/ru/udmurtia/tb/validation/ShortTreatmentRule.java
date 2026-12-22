@@ -12,11 +12,12 @@ public class ShortTreatmentRule implements ValidationRule {
 
     @Override
     public void validate(CaseRecord record, ValidationResult result) {
-        int totalOnTreatment = record.getAmbTotal() + record.getStatTotal() + record.getDayTotal();
+        // Знаменатель - это 1-я группа
+        int denominator = record.getGduI();
 
-        if (totalOnTreatment > 0) {
+        if (denominator > 0) {
             int shortCount = calculateShort(record);
-            double share = (double) shortCount / totalOnTreatment;
+            double share = (double) shortCount / denominator;
 
             if (share < MIN_SHORT || share > MAX_SHORT) {
                 result.addWarning(String.format(
@@ -32,6 +33,8 @@ public class ShortTreatmentRule implements ValidationRule {
                 + r.getStatLchShort() + r.getStatMluShort6m() + r.getStatMluShort9m()
                 + r.getStatPreshluShort6m() + r.getStatPreshluShort9m()
                 + r.getDayLchShort() + r.getDayMluShort6m() + r.getDayMluShort9m()
-                + r.getDayPreshluShort6m() + r.getDayPreshluShort9m();
+                + r.getDayPreshluShort6m() + r.getDayPreshluShort9m()
+                + r.getVideoLchShort() + r.getVideoMluShort6m() + r.getVideoMluShort9m()
+                + r.getVideoPreshluShort6m() + r.getVideoPreshluShort9m();
     }
 }

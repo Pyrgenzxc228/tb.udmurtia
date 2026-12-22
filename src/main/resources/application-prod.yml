@@ -1,0 +1,41 @@
+spring:
+  application:
+    name: tb-registry
+
+  datasource:
+    # Здесь мы НЕ пишем пароли. Мы говорим Spring: "Возьми их из переменных окружения сервера"
+    url: ${DB_URL}
+    username: ${DB_USER}
+    password: ${DB_PASSWORD}
+    driver-class-name: org.postgresql.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    open-in-view: false
+    show-sql: false # На сервере не нужно засорять логи SQL-запросами
+    properties:
+      hibernate:
+        jdbc:
+          time_zone: UTC
+
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+
+  thymeleaf:
+    cache: true # Включаем кэширование страниц для скорости на сервере
+
+server:
+  port: 8080
+  # Защита куки (чтобы они передавались только по HTTPS)
+  servlet:
+    session:
+      cookie:
+        http-only: true
+        secure: true
+
+logging:
+  level:
+    root: INFO
+    ru.udmurtia.tb: INFO # На сервере DEBUG не нужен, он забивает диск

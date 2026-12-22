@@ -10,8 +10,8 @@ public class GroupReconciliationRule implements ValidationRule {
     public void validate(CaseRecord record, ValidationResult result) {
         int totalOnTreatment = record.getAmbTotal() + record.getStatTotal() + record.getDayTotal();
         if (record.getGduI() != totalOnTreatment) {
-            result.addError("Не сходится 1-я группа: всего " + record.getGduI()
-                    + " чел., а на лечении " + totalOnTreatment);
+            int diff = record.getGduI() - totalOnTreatment;
+            result.addWarning("Внимание! " + diff + " чел. из 1-й группы не получают лечение (не распределены)");
         }
     }
 }
